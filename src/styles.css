@@ -1,0 +1,282 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Moreno Uniformes — Design System
+ * Editorial premium, inspirado en Porsche / Apple / Rolex.
+ * Paleta basada en el logo: teal profundo + teal medio + crema + dorado sutil.
+ * Toda la tipografía y colores son tokens — nunca clases ad-hoc en componentes.
+ */
+
+@theme inline {
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-sans: "Josefin Sans", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-cream: var(--cream);
+  --color-cream-warm: var(--cream-warm);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-brass: var(--brass);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette — Manual de Identidad Corporativa "el mundo del UNIFORME" */
+  --teal-soft: #2c92a8;      /* Corporativo 1 · R44 G146 B168 · Pantone 7689 C */
+  --teal: #11668e;           /* Corporativo 2 · R17 G102 B142 · Pantone 7706 C */
+  --teal-deep: #0d485c;      /* Corporativo 3 · R13 G72 B92 · Pantone 7476 C */
+  --brass: #2c92a8;          /* acento — mismo azul-teal claro, sin colores fuera del manual */
+  --ink: #0a3745;            /* Corporativo 4 · R10 G55 B69 · Pantone 309 C */
+  --ink-soft: #0d485c;
+  --cream: #f7f5f0;          /* fondo blanco cálido (uso prioritario del logo sobre blanco) */
+  --cream-warm: #ece7dc;     /* crema secundario para bandas */
+
+  /* Shadcn semantic */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--teal-deep);
+  --primary-foreground: var(--cream);
+  --secondary: var(--cream-warm);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.92 0.01 230);
+  --muted-foreground: oklch(0.45 0.02 230);
+  --accent: var(--brass);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.88 0.01 230);
+  --input: oklch(0.88 0.01 230);
+  --ring: var(--teal);
+
+  /* Gradients & shadows */
+  --gradient-hero: linear-gradient(180deg, oklch(0.18 0.02 230 / 0.1) 0%, oklch(0.18 0.02 230 / 0.85) 100%);
+  --gradient-brand: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal) 100%);
+  --gradient-ink: linear-gradient(180deg, var(--ink) 0%, var(--teal-deep) 100%);
+  --shadow-soft: 0 1px 2px oklch(0.18 0.02 230 / 0.04), 0 8px 24px oklch(0.18 0.02 230 / 0.06);
+  --shadow-elegant: 0 20px 60px -20px oklch(0.32 0.05 215 / 0.35);
+  --shadow-lift: 0 30px 80px -30px oklch(0.18 0.02 230 / 0.45);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --background: var(--ink);
+  --foreground: var(--cream);
+  --card: oklch(0.22 0.02 230);
+  --card-foreground: var(--cream);
+  --popover: oklch(0.22 0.02 230);
+  --popover-foreground: var(--cream);
+  --primary: var(--cream);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.25 0.02 230);
+  --secondary-foreground: var(--cream);
+  --muted: oklch(0.25 0.02 230);
+  --muted-foreground: oklch(0.7 0.02 230);
+  --accent: var(--brass);
+  --accent-foreground: var(--ink);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--teal);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--teal-deep);
+    color: var(--cream);
+  }
+}
+
+/* ===== Typography utilities ===== */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+@utility text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+@utility text-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ===== Surface utilities ===== */
+@utility surface-ink {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+@utility surface-cream {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+@utility surface-cream-warm {
+  background: var(--cream-warm);
+  color: var(--ink);
+}
+
+@utility gradient-brand {
+  background: var(--gradient-brand);
+}
+
+@utility gradient-ink {
+  background: var(--gradient-ink);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+/* ===== Premium effects ===== */
+@utility hairline-top {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: reveal-in 0.9s var(--ease-premium) forwards;
+}
+
+@utility reveal-soft {
+  opacity: 0;
+  animation: reveal-fade 1.2s var(--ease-premium) forwards;
+}
+
+@utility marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* ===== Keyframes ===== */
+@keyframes reveal-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.55 0.18 145 / 0.7); }
+  70% { box-shadow: 0 0 0 14px oklch(0.55 0.18 145 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.55 0.18 145 / 0); }
+}
+
+@utility animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 2.2s var(--ease-premium) infinite;
+}
